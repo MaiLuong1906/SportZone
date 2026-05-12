@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:block th:text="${pageTitle} ?: 'SportZone'">SportZone</title>
+    <meta name="description" th:content="${pageDescription} ?: 'Nền tảng đặt sân thể thao & mạng xã hội tìm đối thủ hàng đầu Việt Nam'"/>
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+
+    <th:block th:replace="~{::extraHead}"></th:block>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            <i class="bi bi-trophy-fill text-warning me-2"></i>SportZone
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/courts}"><i class="bi bi-geo-alt me-1"></i>Tìm Sân</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/social}"><i class="bi bi-people me-1"></i>Cộng Đồng</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <!-- Chưa đăng nhập -->
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="nav-link" th:href="@{/auth/login}">Đăng Nhập</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="btn btn-warning btn-sm ms-2 fw-semibold" th:href="@{/auth/register}">Đăng Ký</a>
+                </li>
+
+                <!-- Đã đăng nhập -->
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i>
+                        <span sec:authentication="name">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{/profile}"><i class="bi bi-person me-2"></i>Hồ Sơ</a></li>
+                        <li><a class="dropdown-item" th:href="@{/bookings}"><i class="bi bi-calendar-check me-2"></i>Lịch Đặt Sân</a></li>
+                        <li sec:authorize="hasRole('OWNER')">
+                            <a class="dropdown-item" th:href="@{/owner/dashboard}"><i class="bi bi-shop me-2"></i>Quản Lý Sân</a>
+                        </li>
+                        <li sec:authorize="hasRole('ADMIN')">
+                            <a class="dropdown-item" th:href="@{/admin/dashboard}"><i class="bi bi-shield-check me-2"></i>Quản Trị</a>
+                        </li>
+                        <li><hr class="dropdown-divider"/></li>
+                        <li>
+                            <form th:action="@{/auth/logout}" method="post">
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Đăng Xuất
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== FLASH MESSAGES ===== -->
+<div class="container mt-3">
+    <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle me-2"></i><span th:text="${successMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-circle me-2"></i><span th:text="${errorMessage}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+    <th:block th:replace="~{::content}"></th:block>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer mt-auto py-4">
+    <div class="container">
+        <div class="row gy-3">
+            <div class="col-md-4">
+                <h5 class="fw-bold text-warning"><i class="bi bi-trophy-fill me-2"></i>SportZone</h5>
+                <p class="text-muted small mb-0">Nền tảng đặt sân thể thao & mạng xã hội tìm đối thủ hàng đầu Việt Nam.</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-semibold">Liên Kết</h6>
+                <ul class="list-unstyled small">
+                    <li><a th:href="@{/courts}" class="footer-link">Tìm Sân</a></li>
+                    <li><a th:href="@{/social}" class="footer-link">Cộng Đồng</a></li>
+                    <li><a th:href="@{/auth/register}" class="footer-link">Đăng Ký</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-semibold">Liên Hệ</h6>
+                <p class="text-muted small mb-0">
+                    <i class="bi bi-envelope me-1"></i>support@sportzone.vn<br/>
+                    <i class="bi bi-telephone me-1"></i>1900 xxxx
+                </p>
+            </div>
+        </div>
+        <hr class="border-secondary"/>
+        <p class="text-center text-muted small mb-0">© 2025 SportZone – HSF302 Group Project · FPT University</p>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- Custom JS -->
+<script th:src="@{/js/main.js}"></script>
+
+<th:block th:replace="~{::extraScripts}"></th:block>
+</body>
+</html>

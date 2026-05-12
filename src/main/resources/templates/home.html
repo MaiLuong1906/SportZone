@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::content}, ~{::extraHead}, ~{::extraScripts})}">
+<head>
+    <title>Trang Chủ – SportZone</title>
+</head>
+<body>
+<th:block th:fragment="content">
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content text-center">
+            <h1 class="hero-title">Đặt Sân Dễ Dàng<br/><span class="text-warning">Tìm Đối Thủ Nhanh Chóng</span></h1>
+            <p class="hero-subtitle">Nền tảng thể thao số 1 Việt Nam – Kết nối cộng đồng thể thao toàn quốc</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a th:href="@{/courts}" class="btn btn-warning btn-lg fw-bold px-5 shadow">
+                    <i class="bi bi-search me-2"></i>Tìm Sân Ngay
+                </a>
+                <a th:href="@{/social}" class="btn btn-outline-light btn-lg px-5">
+                    <i class="bi bi-people me-2"></i>Tìm Đối Thủ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS SECTION ===== -->
+    <section class="py-5 stats-section">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Sân Thể Thao</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Người Dùng</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Lượt Đặt Sân</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-number">63</div>
+                        <div class="stat-label">Tỉnh / Thành Phố</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SPORT TYPES ===== -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-4">Các Loại Sân</h2>
+            <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2" th:each="sport : ${ {'Bóng Đá','Cầu Lông','Tennis','Bóng Rổ','Bóng Chuyền','Pickleball'} }">
+                    <a th:href="@{/courts(courtType=${sport})}" class="sport-card text-decoration-none">
+                        <div class="sport-icon">
+                            <i class="bi bi-dribbble fs-1"></i>
+                        </div>
+                        <div class="sport-name" th:text="${sport}"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold text-white mb-3">Bạn là chủ sân?</h2>
+            <p class="text-white-50 mb-4">Đăng ký để quản lý sân, theo dõi lịch đặt và tăng doanh thu ngay hôm nay</p>
+            <a th:href="@{/auth/register}" class="btn btn-warning btn-lg fw-bold px-5">
+                <i class="bi bi-shop me-2"></i>Đăng Ký Làm Chủ Sân
+            </a>
+        </div>
+    </section>
+</th:block>
+</body>
+</html>
